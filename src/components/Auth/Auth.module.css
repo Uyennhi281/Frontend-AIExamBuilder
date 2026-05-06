@@ -1,0 +1,274 @@
+.authWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: #f4f6f8;
+  font-family: system-ui, -apple-system, sans-serif;
+  padding: 2rem;
+}
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5rem;
+  max-width: 1100px;
+  width: 100%;
+}
+
+/* Cột trái */
+.infoSection {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* Vòng tròn mờ phía sau chữ */
+.bgCircle {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 50px rgba(0,0,0,0.02); /* Đổ bóng cực nhẹ cho vòng tròn */
+  z-index: 0;
+}
+
+.infoContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 480px; 
+}
+
+.badge {
+  background-color: #164e42;
+  color: #ffea00;
+  padding: 0.6rem 1.5rem; 
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 10px rgba(22, 78, 66, 0.2);
+}
+
+.infoTitle {
+  font-size: 2.8rem; 
+  font-weight: 900;
+  color: #0f172a; 
+  margin: 0 0 1.2rem 0;
+  letter-spacing: -0.5px;
+}
+
+.highlightText {
+  color: #164e42; 
+}
+
+.infoDesc {
+  font-size: 1.15rem;
+  color: #000000;
+  line-height: 1.7;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Cột phải */
+.authCard {
+  background: #fff;
+  width: 100%;
+  max-width: 420px;
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2), 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Thẻ Register */
+.authCardWide {
+  background: #fff;
+  width: 100%;
+  max-width: 740px;
+  padding: 2.5rem 3rem; 
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2), 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+
+/* LOGO */
+.logoContainerCenter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 2.5rem;
+}
+
+.logoContainerLeft {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-bottom: 2rem;
+}
+
+.logoImage { 
+  height: 75px; 
+  width: auto; 
+}
+
+.logoText { 
+  font-size: 3.8rem; 
+  font-family: "Arial Black", "Segoe UI Black", Impact, sans-serif; 
+  font-weight: 900; 
+  
+  color: #000000; 
+  margin: 0; 
+  letter-spacing: -2.5px; 
+  line-height: 1; 
+}
+
+
+/* FORM ELEMENTS */
+.form { display: flex; flex-direction: column; }
+.formGroup { margin-bottom: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.label { font-size: 0.9rem; font-weight: 800; color: #000; }
+
+.inputWrapper { position: relative; display: flex; align-items: center; }
+.inputIcon { position: absolute; left: 12px; color: #000; }
+
+.input:focus, .inputNoIcon:focus, .customSelect:focus { border-color: #164e42; }
+
+.inputIcon {
+  position: absolute;
+  left: 1rem;
+  color: #000000;
+}
+
+/* Ô nhập liệu viền đen */
+.input {
+  width: 100%;
+  padding: 0.85rem 1rem 0.85rem 2.8rem;
+  border: 1.5px solid #000;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+  color: #000;
+  transition: all 0.2s;
+  box-sizing: border-box;
+}
+
+.inputNoIcon {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1.5px solid #000;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+  color: #000;
+  box-sizing: border-box;
+}
+
+
+.customSelect {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1.5px solid #000;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+  color: #000;
+  appearance: auto;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+/* OPTIONS ROW */
+.optionsRow { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.checkboxGroup { display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; color: #000; cursor: pointer; }
+.checkbox { width: 16px; height: 16px; cursor: pointer; accent-color: #164e42; }
+.forgotLink { font-size: 0.95rem; color: #475569; cursor: pointer; }
+
+
+/* ghi chú điều khoản */
+.termsGroup { display: flex; align-items: flex-start; gap: 0.75rem; margin-top: 0.5rem; cursor: pointer; }
+.termsText { font-size: 0.85rem; color: #164e42; font-weight: 700; line-height: 1.4; }
+
+/* NÚT BẤM VÀ FOOTER ĐĂNG KÝ */
+.registerFooter { display: flex; flex-direction: column; align-items: center; margin-top: 1rem; }
+
+
+.forgotLink:hover {
+  color: #000000;
+}
+
+/* Button chính */
+.btnSubmit {
+  width: 100%;
+  background-color: #164e42; 
+  color: #ffea00; 
+  border: none;
+  padding: 1rem;
+  border-radius: 8px;
+  font-size: 1.15rem;
+  font-family: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: background-color 0.2s;
+}
+
+.btnSubmit:hover {
+  background-color: #0f362e;
+}
+
+/* FOOTER TEXT */
+.btnSubmit:hover { background-color: #0f362e; }
+
+.switchText { text-align: center; margin-top: 1.2rem; font-size: 0.95rem; color: #000; }
+.switchLink { color: #164e42; font-weight: 800; cursor: pointer; }
+.switchLink:hover { text-decoration: underline; }
+
+
+/* LƯỚI ĐĂNG KÝ */
+.registerGrid {
+  display: grid;
+  grid-template-columns: 1fr 2px 1fr;
+  gap: 2rem; 
+  margin-bottom: 1.5rem;
+}
+
+.leftCol { display: flex; flex-direction: column; }
+.rightCol { display: flex; flex-direction: column; padding-top: 1rem; }
+
+/* Vạch kẻ đen phân cách */
+.verticalDivider {
+  background-color: #000000;
+  width: 2px;
+  border-radius: 2px;
+}
+
+/* Tách đôi hàng Họ và Tên */
+.splitRow {
+  display: flex; 
+  gap: 1.2rem; 
+  width: 100%;
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+    gap: 3rem;
+  }
+  .infoSection {
+    order: -1;
+  }
+}

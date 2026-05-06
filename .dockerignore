@@ -1,0 +1,15 @@
+# Bỏ qua thư mục thư viện cực nặng
+node_modules
+npm-debug.log
+
+# Bỏ qua thư mục build cũ trên máy tính
+build
+dist
+
+# Bỏ qua các file quản lý phiên bản và môi trường
+.git
+.env
+
+# Bỏ qua chính các file cấu hình của Docker
+Dockerfile
+.dockerignore

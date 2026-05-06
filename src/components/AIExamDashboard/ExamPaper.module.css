@@ -1,0 +1,177 @@
+.paperWrapper {
+  margin-top: 1rem;
+}
+
+/* Thanh công cụ phẳng, viền mỏng */
+.exportToolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8fafc;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  border: 1px solid #e2e8f0;
+}
+
+.statusBadge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #ffffff;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.toolbarActions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* Nút phụ - Outline xám đen */
+.btnSecondary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: white;
+  border: 1px solid #cbd5e1;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #334155;
+  transition: all 0.2s;
+}
+
+.btnSecondary:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+/* Nhóm tải về - Nút chính màu đen */
+.downloadGroup {
+  display: flex;
+  border: 1px solid #0f172a;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.formatSelect {
+  border: none;
+  background: white;
+  padding: 0 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  outline: none;
+  color: #334155;
+  border-right: 1px solid #0f172a;
+}
+
+.btnDownload {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #0f172a;
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btnDownload:hover { 
+  background: #1e293b; 
+}
+
+/* Giao diện bản in */
+.printableArea {
+  background: white;
+  padding: 2.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.paperHeader {
+  text-align: center;
+  border-bottom: 2px solid #0f172a;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.paperTitle {
+  margin: 0 0 0.5rem 0;
+  color: #000000;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+}
+
+.paperMeta {
+  margin: 0;
+  color: #334155;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.studentInfoMock {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+  font-weight: 600;
+  color: #0f172a;
+  font-size: 0.95rem;
+}
+
+/* Phần câu hỏi */
+.questionBlock {
+  margin-bottom: 1.5rem;
+}
+
+.questionText {
+  color: #000000;
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
+}
+
+.optionsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-left: 1rem;
+}
+
+.optionKey {
+  font-weight: 700;
+  color: #000000;
+  margin-right: 0.25rem;
+}
+
+/* Giả lập dòng kẻ cho tự luận */
+.essayPlaceholder { margin-top: 1rem; }
+.lineRow {
+  border-bottom: 1px dotted #cbd5e1;
+  height: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Dòng kẻ cho điền khuyết */
+.linePlaceholder {
+  color: #94a3b8;
+  letter-spacing: 2px;
+  margin-top: 0.5rem;
+}
+
+/* Ẩn thanh công cụ và reset margin/padding khi in ấn */
+@media print {
+  .exportToolbar { display: none !important; }
+  .printableArea { border: none !important; box-shadow: none !important; padding: 0 !important; }
+  body { background: white !important; }
+}

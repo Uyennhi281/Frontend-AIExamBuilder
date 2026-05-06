@@ -1,0 +1,226 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100vh; /* Đảm bảo chiều cao full màn hình */
+  padding: 1.5rem 1rem;
+  background-color: #ffffff;
+  box-sizing: border-box; /* Ngăn padding làm tràn viền */
+}
+
+/* HEADER & BACKWARD BUTTON */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding: 0 0.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+}
+
+.logoIcon {
+  background-color: #0f172a;
+  color: #ffffff;
+  padding: 6px;
+  border-radius: 6px; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+}
+
+.brandName {
+  font-weight: 800;
+  color: #0f172a;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}
+
+.brandSub {
+  font-size: 0.65rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+/* TỐI ƯU NÚT BACKWARD: Hình tròn mượt mà, không viền thô */
+.btnCollapse {
+  background: transparent;
+  border: 1px solid #e2e8f0;
+  border-radius: 50%; /* Bo tròn hoàn toàn */
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btnCollapse:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+/* MENU KÉO DÃN (FLEX: 1) ĐỂ ĐẨY FOOTER XUỐNG ĐÁY */
+.menuContainer {
+  flex: 1; /* Thuộc tính cực kỳ quan trọng */
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  overflow-y: auto; /* Tạo thanh cuộn nếu menu quá dài */
+}
+
+.menuGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.groupLabel {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #94a3b8;
+  margin: 0 0 0.5rem 0.5rem;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+
+.menuItem:hover {
+  background-color: #f8fafc;
+}
+
+.menuItemActive {
+  background-color: #0f172a !important;
+  color: #ffffff !important;
+}
+
+.menuItemActive .menuIcon {
+  color: #ffffff;
+}
+
+/* FOOTER NẰM SÁT ĐÁY */
+.footer {
+  margin-top: auto; /* Đẩy khối này kịch sàn */
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+}
+
+/* NÚT CHUÔNG BO TRÒN */
+.footerTopRow {
+  display: flex;
+  justify-content: flex-start;
+  padding-left: 0.25rem;
+}
+
+.btnNotification {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  padding: 0.4rem;
+  border-radius: 50%; /* Bo tròn nếu có hover */
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnNotification:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+/* TỐI ƯU CARD USER VÀ LOGOUT */
+.userCard {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: #ffffff;
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0; /* Viền mỏng thanh lịch */
+}
+
+.userAvatar {
+  background: #f1f5f9;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* Cắt phần chữ nếu email quá dài */
+}
+
+.userName {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.userEmail {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btnLogout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.75rem;
+  background: transparent;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  color: #334155;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btnLogout:hover {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
