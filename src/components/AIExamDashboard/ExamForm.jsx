@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import styles from './AIExamDashboard.module.css';
 import { Sparkles, Settings2, ArrowLeft } from 'lucide-react';
-import ExamPaper from './ExamPaper'; // Nhớ import ExamPaper cậu nhé!
+import ExamPaper from './ExamPaper';
 
 export default function ExamForm({ documents }) {
   const [isGenerating, setIsGenerating] = useState(false);
@@ -41,7 +41,6 @@ export default function ExamForm({ documents }) {
     }, 2000);
   };
 
-  // NẾU ĐÃ CÓ DATA -> HIỂN THỊ BẢN XEM TRƯỚC (EXAM PAPER)
   if (examData) {
     return (
       <div className={styles.innerContent}>

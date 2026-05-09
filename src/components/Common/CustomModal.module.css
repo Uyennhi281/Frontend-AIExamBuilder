@@ -1,0 +1,125 @@
+.overlay {
+  position: fixed; 
+  top: 0; left: 0; 
+  right: 0; 
+  bottom: 0;
+  
+  background: rgba(0, 0, 0, 0.4);
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  z-index: 9999;
+}
+
+.modalBox {
+  background: #ffffff;
+  width: 380px;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.header { 
+  display: flex; 
+  align-items: center; 
+  gap: 10px; 
+  margin-bottom: 1rem; 
+}
+
+.logo { 
+  width: 32px; 
+  height: 32px; 
+  object-fit: contain; 
+}
+.brandText { 
+  font-size: 1.4rem; 
+  font-weight: 900; 
+  color: #000; 
+  margin: 0; 
+  letter-spacing: 0.5px; 
+}
+
+.divider { 
+  height: 1.5px; 
+  background: #000000; 
+  margin: 1rem 0; 
+}
+
+.body { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 0.5rem; }
+
+.titleAlert { 
+  color: #164e42; 
+  font-size: 0.9rem; 
+  font-weight: 700; 
+  margin: 0; 
+}
+
+.titlePrompt { 
+  color: #000000; 
+  font-size: 0.95rem; 
+  font-weight: 800; 
+  margin: 0; 
+}
+
+.messageBox {
+  background: #f1f5f9;
+  padding: 1.25rem 1rem;
+  font-size: 1.05rem;
+  color: #000000;
+  min-height: 50px;
+}
+
+.inputField {
+  width: 100%;
+  padding: 1rem;
+  border: 1.5px solid #000000;
+  border-radius: 8px;
+  font-size: 1.05rem;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+}
+.inputField:focus { 
+  border-color: #164e42; 
+}
+
+.footer { 
+  display: flex; 
+  justify-content: flex-end; 
+  gap: 0.75rem; 
+}
+
+.btnCancel {
+  background: #ccfbf1; 
+  color: #164e42; 
+  border: none;
+  padding: 0.6rem 1.2rem; 
+  border-radius: 6px; 
+  font-weight: 900; 
+  font-size: 0.95rem; 
+  cursor: pointer; 
+  transition: 0.2s;
+}
+.btnCancel:hover { 
+  background: #99f6e4;
+}
+
+.btnConfirm {
+  background: #164e42; 
+  color: #ffea00; 
+  border: none;
+  padding: 0.6rem 1.2rem; 
+  border-radius: 6px; 
+  font-weight: 900; 
+  font-size: 0.95rem; 
+  cursor: pointer; 
+  transition: 0.2s;
+}
+
+.btnConfirm:hover { 
+  background: #0f362e; 
+}

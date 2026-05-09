@@ -1,49 +1,335 @@
-.container {
-  padding: 1rem;
+.layoutWrapper {
+  display: flex;
+  gap: 2rem;
+  height: 100%;
+  background: #ffffff; 
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.02); /* Đổ bóng nhẹ cho cả khối */
 }
 
+/* Thư mục */
+.folderPanel {
+  width: 250px;
+  flex-shrink: 0;
+  border-right: 1px solid #f1f5f9;
+  padding-right: 1.5rem;
+}
+
+.panelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding: 0 0.25rem;
+}
+
+.panelTitle {
+  font-weight: 800;
+  color: #334155;
+  font-size: 1rem;
+}
+
+.btnAddSmall {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #64748b;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.folderList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.folderItem {
+  padding: 0.8rem 1.2rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1e293b;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+  transition: all 0.2s;
+}
+
+.folderItem:hover {
+  border-color: #cbd5e1;
+}
+
+/* Thư mục đang chọn */
+.folderActive {
+  background: #164e42 !important;
+  color: #ffea00 !important;
+  border-color: #164e42 !important;
+}
+
+/* Danh sách */
+.examPanel {
+  flex: 1;
+  padding-left: 0.5rem;
+}
+
+/* Nút Tạo đề mới */
+.btnCreateNew {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 0.8rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+  margin-bottom: 2rem;
+}
+
+.iconSquare {
+  background: #164e42;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnCreateText {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 1rem;
+}
+
+/* Bảng */
 .table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 1rem;
-  background: white;
 }
 
 .table th {
   text-align: left;
-  padding: 1rem;
-  background: #f8fafc;
-  border-bottom: 2px solid #e2e8f0;
-  color: #64748b;
-  font-size: 0.875rem;
-  text-transform: uppercase;
+  padding: 1rem 0;
+  border-bottom: 1px solid #e2e8f0;
+  color: #0f172a;
+  font-weight: 800;
+  font-size: 0.9rem;
 }
 
 .table td {
-  padding: 1rem;
+  padding: 1.25rem 0;
   border-bottom: 1px solid #f1f5f9;
-  color: #1e293b;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
 }
 
-.statusBadge {
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
+.table tr:hover td {
+  background-color: #f8fafc;
+  cursor: context-menu;
+}
+
+/* --- MENU CHUỘT PHẢI --- */
+.contextMenu {
+  position: absolute;
+  background: #ffffff;
+  border: 2px solid #164e42;
+  min-width: 180px;
+  z-index: 9999;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  border-radius: 4px;
+  padding: 0.25rem 0;
+}
+
+.contextItem {
+  padding: 0.7rem 1.2rem;
+  font-size: 0.9rem;
   font-weight: 600;
-}
-
-.statusActive { background: #dcfce7; color: #166534; }
-.statusPending { background: #fef9c3; color: #854d0e; }
-
-.btnAction {
-  padding: 0.4rem 0.8rem;
-  border-radius: 6px;
-  border: 1px solid #e2e8f0;
-  background: white;
+  color: #1e293b;
   cursor: pointer;
-  font-size: 0.85rem;
-  margin-right: 0.5rem;
 }
 
-.btnAction:hover { background: #f1f5f9; }
+.contextItem:hover {
+  background: #f1f5f9;
+}
+
+.textRed { color: #dc2626 !important; }
+
+.divider {
+  height: 1px;
+  background: #e2e8f0;
+  margin: 0;
+}
+
+
+/* Form tạo đề */
+
+.creatorWrapper {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 1rem 1.5rem; 
+  box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, sans-serif !important;
+}
+
+/* Nút Trở về */
+.btnBackText {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  background: transparent;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 900; 
+  font-family: inherit;
+  color: #000000;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 1rem;
+  width: fit-content;
+}
+
+.stepper {
+  display: flex;
+  width: 100%;
+  margin-bottom: 1.25rem; 
+}
+
+.step {
+  flex: 1;
+  text-align: center;
+  padding: 0.7rem 0;
+  font-weight: 900; 
+  font-size: 0.85rem;
+}
+
+.stepActive { 
+  background: #164e42; 
+  color: #ffffff; 
+}
+
+.stepInactive { 
+  background: #ccfbf1; 
+  color: #164e42; 
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.4rem;
+}
+
+.sectionTitle {
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: #000000;
+  font-family: inherit;
+}
+
+.hintBtn {
+  display: flex; 
+  align-items: center; 
+  gap: 0.3rem;
+  font-size: 0.85rem; 
+  color: #000; 
+  font-weight: 600; 
+  cursor: pointer;
+}
+
+/* Khung nhập lệnh */
+.promptArea {
+  width: 100%;
+  height: 80px; 
+  padding: 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-family: inherit; 
+  resize: vertical; 
+  box-sizing: border-box;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.promptArea:focus { 
+  border-color: #164e42; 
+}
+
+/* Khung kéo thả file */
+.uploadBox {
+  border: 1.5px dashed #000;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  gap: 0.5rem;
+  color: #000;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-top: 0.4rem;
+}
+
+/* Danh sách file */
+.fileList { 
+  display: flex; 
+  flex-direction: column;
+  margin-top: 0.5rem;
+}
+
+.fileItemRow {
+  display: flex;
+  align-items: center;
+  padding: 0.65rem 0; 
+  border-bottom: 1.5px solid #000; 
+}
+
+.fileIndex { 
+  width: 30px; 
+  font-weight: 900; 
+  color: #000; 
+  text-align: center; 
+}
+
+.fileNameText { 
+  flex: 1; 
+  font-weight: 600; 
+  color: #000; 
+  font-size: 0.9rem; }
+
+.btnRemoveFile {
+  background: transparent; 
+  border: none;
+  color: #dc2626; 
+  font-weight: 900; 
+  font-family: inherit; 
+  font-size: 1.1rem;
+  cursor: pointer; 
+  padding: 0 0.5rem;
+}
+
+/* Nút Thực thi */
+.executeRow { 
+  display: flex; 
+  justify-content: flex-end; 
+  margin-top: 1rem; 
+}
+
+.btnExecute {
+  background: #164e42; color: #ffea00; border: none;
+  padding: 0.6rem 2rem; font-weight: 900; font-family: inherit;
+  border-radius: 4px; cursor: pointer; font-size: 0.9rem;
+}

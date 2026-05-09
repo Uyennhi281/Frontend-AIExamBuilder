@@ -10,14 +10,14 @@ export default function Auth({ onLoginSuccess }) {
     <div className={styles.authWrapper}>
       
       {isLogin ? (
-        /* =========================================================
-           GIAO DIỆN ĐĂNG NHẬP (CÓ CỘT GIỚI THIỆU BÊN TRÁI)
-        ========================================================= */
         <div className={styles.container}>
           
-          {/* CỘT TRÁI: INFO SECTION */}
+          {/* GIAO DIỆN ĐĂNG NHẬP */}
+          <div className={styles.authCard}>
+            <Login onLoginSuccess={onLoginSuccess} onSwitch={() => setIsLogin(false)} />
+          </div>
+
           <div className={styles.infoSection}>
-            <div className={styles.bgCircle}></div>
             <div className={styles.infoContent}>
               <span className={styles.badge}>Công cụ hỗ trợ</span>
               <h2 className={styles.infoTitle}>
@@ -31,16 +31,9 @@ export default function Auth({ onLoginSuccess }) {
             </div>
           </div>
 
-          {/* CỘT PHẢI: FORM ĐĂNG NHẬP */}
-          <div className={styles.authCard}>
-            <Login onLoginSuccess={onLoginSuccess} onSwitch={() => setIsLogin(false)} />
-          </div>
-
         </div>
       ) : (
-        /* =========================================================
-           GIAO DIỆN ĐĂNG KÝ (THẺ RỘNG NẰM CHÍNH GIỮA MÀN HÌNH)
-        ========================================================= */
+        /* GIAO DIỆN ĐĂNG KÝ */
         <div className={styles.authCardWide}>
           <Register onRegisterSuccess={onLoginSuccess} onSwitch={() => setIsLogin(true)} />
         </div>

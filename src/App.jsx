@@ -1,22 +1,51 @@
 import React, { useState } from 'react';
 import Auth from './components/Auth/Auth';
-import Profile from './components/Profile/Profile';
-import DocumentManager from './components/AIExamDashboard/DocumentManager';
+import MainLayout from './layouts/MainLayout';
+import Home from './components/AIExamDashboard/Home';
 import ExamForm from './components/AIExamDashboard/ExamForm';
-import ExamManagement from './components/AIExamDashboard/ExamManagement';
+import DocumentManager from './components/AIExamDashboard/DocumentManager';
 import AdminDashboard from './components/AIExamDashboard/AdminDashboard';
+import ExamManagement from './components/AIExamDashboard/ExamManagement'; 
+import CustomModal from './components/Common/CustomModal';
 
 function App() {
+  // STATE QUẢN LÝ USER VÀ MENU //
   const [currentUser, setCurrentUser] = useState(null);
   const [currentMenu, setCurrentMenu] = useState('home');
 
+  // STATE QUẢN LÝ MODAL CHUNG //
+  const [modal, setModal] = useState({
+    isOpen: false,
+    type: 'alert',
+    title: '',
+    message: '',
+    inputValue: '',
+    onConfirm: () => {},
+  });
+
+  const openModal = (config) => {
+    setModal({
+      isOpen: true,
+      type: config.type || 'alert',
+      title: config.title || 'Etechs xin thông báo!',
+      message: config.message || '',
+      inputValue: config.inputValue || '',
+      onConfirm: config.onConfirm || (() => {}),
+    });
+  };
+
+  const closeModal = () => setModal({ ...modal, isOpen: false });
+
+
+  // STATE QUẢN LÝ DỮ LIỆU //
   const [folders, setFolders] = useState([{ id: 'root', name: 'Thư mục gốc' }]);
   const [documents, setDocuments] = useState([]);
   const [exams, setExams] = useState([]);
 
+  // LOGIC ĐĂNG NHẬP/ĐĂNG XUẤT //
   const handleLogin = (userData) => {
     setCurrentUser(userData);
-    setCurrentMenu('home'); 
+    setCurrentMenu('home');
   };
 
   const handleLogout = () => {
@@ -24,6 +53,7 @@ function App() {
     setCurrentMenu('home');
   };
 
+  // AUTH - ADMIN //
   if (!currentUser) {
     return <Auth onLoginSuccess={handleLogin} />;
   }
@@ -32,50 +62,51 @@ function App() {
     return <AdminDashboard user={currentUser} onLogout={handleLogout} />;
   }
 
+
+  // GIAO DIỆN CHÍNH CHO USER //
   return (
-    <div style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}>
-      <div style={{ display: 'flex', minHeight: '100vh', backgroundColor: '#f4f7f9' }}>
+    <>
+      <MainLayout 
+        user={currentUser} 
+        onLogout={handleLogout} 
+        currentMenu={currentMenu} 
+        setCurrentMenu={setCurrentMenu}
+      >
         
-        {/* CỘT TRÁI: Sidebar */}
-        <div style={{ width: '260px', flexShrink: 0, backgroundColor: '#ffffff', borderRight: '1px solid #e2e8f0' }}>
-          <Profile 
-            user={currentUser} 
-            onLogout={handleLogout} 
-            activeMenu={currentMenu}
-            onNavigate={setCurrentMenu}
+        {currentMenu === 'home' && <Home onNavigate={setCurrentMenu} />}
+        
+        {/* TRUYỀN openModal XUỐNG CHO CÁC MỤC */}
+        {currentMenu === 'quick_exam' && <ExamManagement exams={exams} openModal={openModal} />}
+        
+        {currentMenu === 'bank' && (
+          <DocumentManager 
+            folders={folders} setFolders={setFolders} 
+            documents={documents} setDocuments={setDocuments} 
+            openModal={openModal}
           />
-        </div>
+        )}
         
-        {/* CỘT PHẢI: Nội dung chính */}
-        <div style={{ flex: 1, padding: '2rem' }}>
-          
-          {currentMenu === 'home' && (
-            <div style={{ 
-              backgroundColor: '#ffffff', 
-              padding: '2.5rem', 
-              borderRadius: '16px', 
-              boxShadow: '0 4px 20px rgba(0,0,0,0.02)',
-              border: '1px solid #f1f5f9'
-            }}>
-              <h1 style={{ color: '#0f172a', fontSize: '1.75rem', marginTop: 0, marginBottom: '0.5rem' }}>
-                Chào mừng đến AI Exam Workspace
-              </h1>
-              <p style={{ color: '#64748b', fontSize: '1rem', marginBottom: '1.5rem' }}>
-                Xin chào, {currentUser.name}
-              </p>
-              <p style={{ color: '#475569', fontSize: '0.95rem' }}>
-                Bắt đầu bằng cách chọn một mục ở sidebar, ví dụ <strong>Kho dữ liệu</strong> để quản lý tài liệu của bạn.
-              </p>
-            </div>
-          )}
+        {currentMenu === 'outline' && <ExamForm exams={exams} openModal={openModal} />}
 
-          {currentMenu === 'documents' && <DocumentManager folders={folders} setFolders={setFolders} documents={documents} setDocuments={setDocuments} />}
-          {currentMenu === 'create_exam' && <ExamForm documents={documents} />}
-          {currentMenu === 'exam' && <ExamManagement exams={exams} />}
+        {['matrix', 'curriculum'].includes(currentMenu) && (
+          <div style={{ textAlign: 'center', padding: '5rem', color: '#64748b' }}>
+            <h2>Tính năng này đang được ETECHS phát triển</h2>
+          </div>
+        )}
+      </MainLayout>
 
-        </div>
-      </div>
-    </div>
+      {/* MODAL */}
+      <CustomModal 
+        isOpen={modal.isOpen}
+        type={modal.type}
+        title={modal.title}
+        message={modal.message}
+        inputValue={modal.inputValue}
+        onInputChange={(val) => setModal({ ...modal, inputValue: val })}
+        onConfirm={() => { modal.onConfirm(); closeModal(); }}
+        onCancel={closeModal}
+      />
+    </>
   );
 }
 

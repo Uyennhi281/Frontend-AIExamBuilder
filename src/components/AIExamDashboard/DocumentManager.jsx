@@ -1,22 +1,22 @@
 import React, { useRef, useState } from 'react';
 import styles from './AIExamDashboard.module.css';
 import { FolderPlus, FileUp, FileText, Trash2, ChevronRight, Folder, CornerUpLeft } from 'lucide-react';
+import CustomModal from '../Common/CustomModal';
 
 export default function DocumentManager({ folders, setFolders, documents, setDocuments }) {
-  // Trạng thái lưu trữ thư mục đang được mở (Mặc định là thư mục gốc 'root')
+
   const [currentFolderId, setCurrentFolderId] = useState('root');
   const fileInputRef = useRef(null);
 
-  // Lấy thông tin thư mục hiện tại để hiển thị đường dẫn
+  const [modalConfig, setModalConfig] = useState({
+    isOpen: false, type: '', title: '', message: '', inputValue: '', actionId: null, targetId: null
+  });
+
   const currentFolder = folders?.find(f => f.id === currentFolderId) || { id: 'root', name: 'Root' };
-  
-  // Chỉ lọc và hiển thị những tài liệu thuộc thư mục đang mở
   const currentDocuments = documents?.filter(doc => doc.folderId === currentFolderId) || [];
-  
-  // Lọc các thư mục con thuộc thư mục đang mở
   const childFolders = folders?.filter(f => f.parentId === currentFolderId || (currentFolderId === 'root' && f.id !== 'root' && !f.parentId)) || [];
 
-  // --- 1. HÀM TẢI FILE LÊN ---
+  //  HÀM TẢI FILE //
   const handleFileUpload = (e) => {
     const files = Array.from(e.target.files);
     if (files.length === 0) return;
@@ -25,31 +25,66 @@ export default function DocumentManager({ folders, setFolders, documents, setDoc
       id: Math.random().toString(36).substr(2, 9),
       name: file.name,
       tags: ['Mới tải lên'],
-      folderId: currentFolderId // Gắn ID của thư mục hiện tại vào file
+      folderId: currentFolderId
     }));
 
     setDocuments(prev => [...prev, ...newDocs]);
     
-    // Xóa bộ nhớ đệm của thẻ input để có thể tải lại cùng 1 file nếu cần
     if (fileInputRef.current) fileInputRef.current.value = '';
+
+    setModalConfig({
+      isOpen: true, type: 'alert', title: 'Etechs xin thông báo!', message: `Tải lên thành công ${files.length} tệp.`
+    });
   };
 
-  // --- 2. HÀM TẠO THƯ MỤC MỚI ---
+  // GỌI MODAL CHO PROMPT //
+  const openCreateFolderModal = () => {
+    setModalConfig({
+      isOpen: true, type: 'prompt', title: 'Nhập / Đổi tên mới', inputValue: '', actionId: 'create_folder'
+    });
+  };
+
+  // GỌI MODAL CHO CONFIRM //
+  const openDeleteModal = (docId) => {
+    setModalConfig({
+      isOpen: true, type: 'confirm', title: 'Etechs xin thông báo!', message: 'Cậu có chắc chắn muốn xóa tài liệu này không?', actionId: 'delete_doc', targetId: docId
+    });
+  };
+
+  //XỬ LÝ HÀNH ĐỘNG XÁC NHẬN TRONG MODAL //
+  const handleModalConfirm = () => {
+    if (modalConfig.actionId === 'create_folder') {
+      if (modalConfig.inputValue.trim() !== "") {
+        const newFolder = {
+          id: 'folder_' + Math.random().toString(36).substr(2, 9),
+          name: modalConfig.inputValue,
+          parentId: currentFolderId 
+        };
+        setFolders(prev => [...prev, newFolder]);
+      }
+    } else if (modalConfig.actionId === 'delete_doc') {
+      setDocuments(prev => prev.filter(doc => doc.id !== modalConfig.targetId));
+    }
+    // Đóng modal
+    setModalConfig({ ...modalConfig, isOpen: false });
+  };
+
+  // HÀM TẠO THƯ MỤC MỚI //
   const handleCreateFolder = () => {
     const folderName = prompt("Nhập tên thư mục mới:");
     if (folderName && folderName.trim() !== "") {
       const newFolder = {
         id: 'folder_' + Math.random().toString(36).substr(2, 9),
         name: folderName,
-        parentId: currentFolderId // Gắn vào thư mục cha đang mở
+        parentId: currentFolderId
       };
       setFolders(prev => [...prev, newFolder]);
     }
   };
 
-  // --- 3. HÀM XÓA FILE ---
+  // HÀM XÓA FILE //
   const handleDeleteFile = (docId) => {
-    if (window.confirm("Cậu có chắc chắn muốn xóa tài liệu này không?")) {
+    if (window.confirm("Có chắc chắn muốn xóa tài liệu này không?")) {
       setDocuments(prev => prev.filter(doc => doc.id !== docId));
     }
   };
@@ -60,7 +95,7 @@ export default function DocumentManager({ folders, setFolders, documents, setDoc
       {/* KHU VỰC ĐIỀU HƯỚNG VÀ HÀNH ĐỘNG */}
       <div className={styles.actionHeader}>
         <div className={styles.breadcrumb}>
-          {/* Nút Quay lại (Chỉ hiện khi không ở Root) */}
+          {/* Nút Quay lại */}
           {currentFolderId !== 'root' && (
             <button 
               onClick={() => setCurrentFolderId('root')}
@@ -104,10 +139,10 @@ export default function DocumentManager({ folders, setFolders, documents, setDoc
         </div>
       </div>
 
-      {/* KHU VỰC HIỂN THỊ LƯỚI THƯ MỤC & TÀI LIỆU */}
+      {/* KHU VỰC HIỂN THỊ LƯỚI THƯ MỤC VÀ TÀI LIỆU */}
       <div className={styles.docGrid}>
         
-        {/* 1. Render Thư mục */}
+        {/* Render Thư mục */}
         {childFolders.map(folder => (
           <div 
             key={folder.id} 
@@ -124,7 +159,7 @@ export default function DocumentManager({ folders, setFolders, documents, setDoc
           </div>
         ))}
 
-        {/* 2. Render Tài liệu */}
+        {/* Render Tài liệu */}
         {currentDocuments.map(doc => (
           <div key={doc.id} className={styles.docCard}>
             <div className={styles.docMainInfo}>
@@ -141,11 +176,23 @@ export default function DocumentManager({ folders, setFolders, documents, setDoc
             </button>
           </div>
         ))}
+
+          {/* Modal chung cho cả Alert, Confirm và Prompt */}
+        <CustomModal 
+        isOpen={modalConfig.isOpen}
+        type={modalConfig.type}
+        title={modalConfig.title}
+        message={modalConfig.message}
+        inputValue={modalConfig.inputValue}
+        onInputChange={(val) => setModalConfig({ ...modalConfig, inputValue: val })}
+        onConfirm={handleModalConfirm}
+        onCancel={() => setModalConfig({ ...modalConfig, isOpen: false })}
+      />
         
-        {/* 3. Render trạng thái trống */}
+        {/* Render trạng thái trống */}
         {childFolders.length === 0 && currentDocuments.length === 0 && (
           <div style={{ padding: '3rem 2rem', textAlign: 'center', color: '#64748b', width: '100%', fontSize: '0.9rem' }}>
-            Thư mục này đang trống. Cậu hãy tạo thư mục mới hoặc tải file lên nhé!
+            Thư mục này đang trống. Hãy tạo thư mục mới hoặc tải file lên.
           </div>
         )}
       </div>
