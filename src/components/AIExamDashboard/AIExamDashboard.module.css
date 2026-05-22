@@ -1,4 +1,3 @@
-/* Tông màu chủ đạo: Black, White & Slate Gray */
 .dashboardContainer {
   background: #ffffff;
   min-height: 100%;
@@ -21,7 +20,7 @@
   margin-top: 0.25rem;
 }
 
-/* Tab chuyên nghiệp kiểu Windows */
+
 .tabs {
   display: flex;
   gap: 0.5rem;

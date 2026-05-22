@@ -6,7 +6,11 @@ import ExamForm from './components/AIExamDashboard/ExamForm';
 import DocumentManager from './components/AIExamDashboard/DocumentManager';
 import AdminDashboard from './components/AIExamDashboard/AdminDashboard';
 import ExamManagement from './components/AIExamDashboard/ExamManagement'; 
+
+import Guide from './components/AIExamDashboard/Guide';
+
 import CustomModal from './components/Common/CustomModal';
+
 
 function App() {
   // STATE QUẢN LÝ USER VÀ MENU //
@@ -93,6 +97,8 @@ function App() {
             <h2>Tính năng này đang được ETECHS phát triển</h2>
           </div>
         )}
+
+        {currentMenu === 'guide' && <Guide />}
       </MainLayout>
 
       {/* MODAL */}

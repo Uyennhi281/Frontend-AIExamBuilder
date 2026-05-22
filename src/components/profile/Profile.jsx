@@ -59,7 +59,11 @@ export default function Profile({ activeMenu, onNavigate, onLogout }) {
       {/* FOOTER */}
       <div className={styles.footer}>
         <button className={styles.footerItem}><Settings size={18}/> <span>Cài đặt</span></button>
-        <button className={styles.footerItem}><HelpCircle size={18}/> <span>Hướng dẫn</span></button>
+        <button className={styles.footerItem} onClick={() => onNavigate('guide')}>
+          <HelpCircle size={18}/> <span>Hướng dẫn</span>
+        </button>
+
+
         <button className={`${styles.footerItem} ${styles.logout}`} onClick={onLogout}>
           <Power size={18} strokeWidth={2.5} /> <span>Đăng xuất</span>
         </button>
